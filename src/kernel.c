@@ -3,7 +3,7 @@
 #include <stdint.h>
 
 #if !defined(__i386__)
-#error "The kernel needs to be compiled with a ix86-elf compiler"
+#error "kernel.c needs to be compiled with a ix86-elf compiler"
 #endif
 
 /* Hardware text mode color constants. */
@@ -80,11 +80,17 @@ void terminal_putentryat(char c, uint8_t color, size_t x, size_t y)
 
 void terminal_putchar(char c) 
 {
-	terminal_putentryat(c, terminal_color, terminal_column, terminal_row);
-	if (++terminal_column == VGA_WIDTH) {
+	if (c == '\n') {
 		terminal_column = 0;
 		if (++terminal_row == VGA_HEIGHT)
 			terminal_row = 0;
+	} else {
+		terminal_putentryat(c, terminal_color, terminal_column, terminal_row);
+		if (++terminal_column == VGA_WIDTH) {
+			terminal_column = 0;
+			if (++terminal_row == VGA_HEIGHT)
+				terminal_row = 0;
+		}
 	}
 }
 
@@ -104,6 +110,8 @@ void kernel_main(void)
 	/* Initialize terminal interface */
 	terminal_initialize();
 
-	/* Newline support is left as an exercise. */
-	terminal_writestring("Hello, kernel World!\n");
+	terminal_writestring("newline test\n");
+
+	terminal_writestring("no ");
+	terminal_writestring("newline\n");
 }
