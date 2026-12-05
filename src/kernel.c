@@ -80,10 +80,15 @@ void terminal_scroll() {
 }
 
 void terminal_putchar(char c) {
-  if (c == '\n') {
+  switch (c) {
+  case '\n':
     terminal_column = 0;
     if (++terminal_row == VGA_HEIGHT)
       terminal_scroll();
+    return;
+
+  case '\r':
+    terminal_column = 0;
     return;
   }
 
@@ -148,12 +153,5 @@ void citoa(int num, char *str, int base) {
 void kernel_main(void) {
   terminal_initialize();
 
-  char buffer[32];
-
-  for (int i = 0; i <= 100; i++) {
-    citoa(i, buffer, 10);
-    terminal_writestring("Hello, world number ");
-    terminal_writestring(buffer);
-    terminal_writestring("!\n");
-  }
+  terminal_writestring("Carriage return\rtest");
 }
