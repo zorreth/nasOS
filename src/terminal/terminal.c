@@ -1,5 +1,5 @@
-#include "str.h"
-#include "vga.h"
+#include "../drivers/vga.h"
+#include "../libc/str.h"
 #include <stddef.h>
 
 size_t terminal_row;
