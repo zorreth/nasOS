@@ -1,0 +1,70 @@
+[
+  {
+    "file": "./src/kernel/kernel.c",
+    "arguments": [
+      "/opt/homebrew/bin/i686-elf-gcc",
+      "-c",
+      "./src/kernel/kernel.c",
+      "-o",
+      "./out/kernel.o",
+      "-std=gnu99",
+      "-ffreestanding",
+      "-O2",
+      "-Wall",
+      "-Wextra"
+    ],
+    "directory": "/Users/kirill/Repos/nasOS",
+    "output": "./out/kernel.o"
+  },
+  {
+    "file": "./src/terminal/terminal.c",
+    "arguments": [
+      "/opt/homebrew/bin/i686-elf-gcc",
+      "-c",
+      "./src/terminal/terminal.c",
+      "-o",
+      "./out/terminal.o",
+      "-std=gnu99",
+      "-ffreestanding",
+      "-O2",
+      "-Wall",
+      "-Wextra"
+    ],
+    "directory": "/Users/kirill/Repos/nasOS",
+    "output": "./out/terminal.o"
+  },
+  {
+    "file": "./src/drivers/keyboard.c",
+    "arguments": [
+      "/opt/homebrew/bin/i686-elf-gcc",
+      "-c",
+      "./src/drivers/keyboard.c",
+      "-o",
+      "./out/keyboard.o",
+      "-std=gnu99",
+      "-ffreestanding",
+      "-O2",
+      "-Wall",
+      "-Wextra"
+    ],
+    "directory": "/Users/kirill/Repos/nasOS",
+    "output": "./out/keyboard.o"
+  },
+  {
+    "file": "./src/libc/str.c",
+    "arguments": [
+      "/opt/homebrew/bin/i686-elf-gcc",
+      "-c",
+      "./src/libc/str.c",
+      "-o",
+      "./out/str.o",
+      "-std=gnu99",
+      "-ffreestanding",
+      "-O2",
+      "-Wall",
+      "-Wextra"
+    ],
+    "directory": "/Users/kirill/Repos/nasOS",
+    "output": "./out/str.o"
+  }
+]
