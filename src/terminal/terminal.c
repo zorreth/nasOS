@@ -1,3 +1,4 @@
+#include "../drivers/keyboard.h"
 #include "../drivers/vga.h"
 #include "../libc/str.h"
 #include <stddef.h>
@@ -72,4 +73,40 @@ void terminal_write(const char *data, size_t size) {
 
 void terminal_writestring(const char *data) {
   terminal_write(data, kstrlen(data));
+}
+
+char *read_input() {
+  static char input[256];
+  size_t input_length = 0;
+
+  while (1) {
+    if (!is_data_available())
+      continue;
+
+    uint8_t data_byte = get_data_byte();
+    if (data_byte & 0x80)
+      continue;
+
+    char c = translate_data_byte(data_byte);
+
+    if (!c)
+      continue;
+
+    terminal_putchar(c);
+
+    if (c == '\r' || c == '\n') {
+      input[input_length] = '\0';
+      return input;
+    }
+
+    if (c == '\b') {
+      if (input_length > 0) {
+        input_length--;
+      }
+      continue;
+    }
+
+    if (input_length < sizeof(input) - 1)
+      input[input_length++] = c;
+  }
 }
