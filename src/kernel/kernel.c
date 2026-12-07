@@ -1,16 +1,22 @@
-#include "../cpu/io.h"
-#include "../libc/str.h"
+#include "../drivers/keyboard.h"
 #include "../terminal/terminal.h"
+#include <stdint.h>
 
 void kernel_main(void) {
   terminal_initialize();
-
-  char buf[32];
+  terminal_writestring("> ");
 
   while (1) {
-    uint8_t status = inb(0x60);
-    kitoa(status, buf, 10);
-    terminal_writestring(buf);
-    terminal_writestring("\n");
+    if (is_data_available()) {
+      uint8_t data_byte = get_data_byte();
+
+      if (data_byte & 0x80)
+        continue;
+
+      char c = translate_data_byte(data_byte);
+
+      if (c)
+        terminal_putchar(c);
+    }
   }
 }
