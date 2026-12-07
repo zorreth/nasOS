@@ -7,16 +7,22 @@ void kernel_main(void) {
   terminal_writestring("> ");
 
   while (1) {
-    if (is_data_available()) {
-      uint8_t data_byte = get_data_byte();
+    if (!is_data_available())
+      continue;
 
-      if (data_byte & 0x80)
-        continue;
+    uint8_t data_byte = get_data_byte();
+    if (data_byte & 0x80)
+      continue;
 
-      char c = translate_data_byte(data_byte);
+    char c = translate_data_byte(data_byte);
 
-      if (c)
-        terminal_putchar(c);
+    if (!c)
+      continue;
+
+    if (c == '\r') {
+      continue;
     }
+
+    terminal_putchar(c);
   }
 }
